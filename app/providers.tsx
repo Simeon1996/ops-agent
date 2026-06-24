@@ -1,9 +1,29 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { useAppStore } from "@/lib/store";
+import { CommandPalette } from "@/components/CommandPalette";
 
-// Client provider boundary. Zustand needs no React provider, so this currently
-// just establishes the client tree; the ⌘K command palette mounts here later.
+/** Client provider boundary: global ⌘K shortcut + the command palette. */
 export function Providers({ children }: { children: ReactNode }) {
-  return <>{children}</>;
+  const setCommandOpen = useAppStore((s) => s.setCommandOpen);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        const { commandOpen } = useAppStore.getState();
+        setCommandOpen(!commandOpen);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [setCommandOpen]);
+
+  return (
+    <>
+      {children}
+      <CommandPalette />
+    </>
+  );
 }
