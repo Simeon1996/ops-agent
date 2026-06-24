@@ -89,6 +89,35 @@
   }
 }
 
+/* shimmer skeleton used while the agent is searching */
+@keyframes helix-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-subtle) 25%,
+    #eceef2 37%,
+    var(--color-subtle) 63%
+  );
+  background-size: 200% 100%;
+  animation: helix-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+  .helix-caret::after {
+    animation: none;
+  }
+}
+
 /* blinking caret used while the agent is streaming a response */
 @keyframes helix-caret {
   0%,
