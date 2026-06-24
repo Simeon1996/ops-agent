@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   Helix design tokens — clean light-enterprise palette
+---------------------------------------------------------------------------- */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* surfaces & ink */
+  --color-canvas: #fafafb;
+  --color-surface: #ffffff;
+  --color-elevated: #ffffff;
+  --color-subtle: #f5f5f7;
+  --color-border: #ececed;
+  --color-border-strong: #dededf;
+  --color-ink: #18181b;
+  --color-ink-soft: #3f3f46;
+  --color-muted: #71717a;
+  --color-faint: #a1a1aa;
+
+  /* brand accent (indigo) */
+  --color-accent: #4f46e5;
+  --color-accent-soft: #eef2ff;
+  --color-accent-ink: #4338ca;
+
+  /* status */
+  --color-success: #16a34a;
+  --color-success-soft: #dcfce7;
+  --color-warn: #d97706;
+
+  /* source brand colors */
+  --color-src-slack: #4a154b;
+  --color-src-drive: #1fa463;
+  --color-src-notion: #111111;
+  --color-src-confluence: #1868db;
+  --color-src-jira: #0c66e4;
+  --color-src-github: #1f2328;
+  --color-src-sop: #4f46e5;
+
+  /* radii & shadow */
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --shadow-soft: 0 1px 2px rgba(24, 24, 27, 0.04), 0 1px 3px rgba(24, 24, 27, 0.06);
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 4px 16px rgba(24, 24, 27, 0.05);
+  --shadow-pop: 0 12px 32px -8px rgba(24, 24, 27, 0.18), 0 4px 12px rgba(24, 24, 27, 0.08);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-accent-ink);
+  }
+}
+
+/* thin, unobtrusive scrollbars */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-strong);
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* blinking caret used while the agent is streaming a response */
+@keyframes helix-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.helix-caret::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--color-accent);
+  animation: helix-caret 1s steps(1) infinite;
+}
