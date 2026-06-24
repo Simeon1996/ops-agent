@@ -1,4 +1,5 @@
-import type { Scenario } from "./types";
+import type { Scenario, SourceType } from "./types";
+import { getDocument } from "./documents";
 
 // The four hand-authored showcase answers. Inline markers like [[1]] reference
 // `citations` by 1-based index. Keep keywords distinctive so the matcher only
@@ -222,4 +223,14 @@ const SCENARIOS_BY_ID = new Map(SCENARIOS.map((s) => [s.id, s]));
 
 export function getScenario(id: string): Scenario | undefined {
   return SCENARIOS_BY_ID.get(id);
+}
+
+/** Distinct source types a scenario draws on, in citation order. */
+export function scenarioSourceTypes(scenario: Scenario): SourceType[] {
+  const seen = new Set<SourceType>();
+  for (const docId of scenario.citations) {
+    const doc = getDocument(docId);
+    if (doc) seen.add(doc.sourceType);
+  }
+  return [...seen];
 }
