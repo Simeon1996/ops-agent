@@ -35,6 +35,10 @@ interface AppState {
   activity: ActivityItem[];
   saved: SavedAnswer[];
 
+  /** ⌘K command palette visibility. */
+  commandOpen: boolean;
+  setCommandOpen: (open: boolean) => void;
+
   enabledSourceTypes: () => SourceType[];
   toggleSource: (type: SourceType) => void;
 
@@ -66,6 +70,9 @@ export const useAppStore = create<AppState>((set, get) => ({
   conversations: [],
   activity: [...SEED_ACTIVITY],
   saved: [],
+
+  commandOpen: false,
+  setCommandOpen: (open) => set({ commandOpen: open }),
 
   enabledSourceTypes: () =>
     get()
