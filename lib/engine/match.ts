@@ -19,7 +19,9 @@ function normalize(text: string): string {
  * which is the caller's cue to fall back to a corpus search.
  */
 export function matchScenario(query: string): ScenarioMatch {
-  const q = normalize(query);
+  // Pad so keywords are matched on whole-word/phrase boundaries — otherwise a
+  // short keyword like "pto" would falsely match inside "laptop".
+  const padded = ` ${normalize(query)} `;
 
   let best: Scenario = SCENARIOS[0];
   let bestScore = 0;
@@ -27,7 +29,7 @@ export function matchScenario(query: string): ScenarioMatch {
   for (const scenario of SCENARIOS) {
     let score = 0;
     for (const keyword of scenario.keywords) {
-      if (q.includes(keyword)) {
+      if (padded.includes(` ${keyword} `)) {
         score += keyword.includes(" ") ? 2 : 1;
       }
     }
