@@ -1,0 +1,19 @@
+// Time helpers shared across the corpus and UI.
+//
+// The demo stores artifact ages (in minutes) rather than fixed dates, so that
+// relative timestamps ("2 days ago") stay believable whenever the demo is run.
+// `isoAgo` builds the stored ISO timestamps; `relativeTime` (added later) formats
+// them back into human strings.
+
+const MINUTE = 60 * 1000;
+
+/** ISO string for a moment `minutes` before `now`. */
+export function isoAgo(minutes: number, now: number = Date.now()): string {
+  return new Date(now - minutes * MINUTE).toISOString();
+}
+
+// Convenience builders for readable corpus definitions.
+export const minutes = (n: number) => n;
+export const hours = (n: number) => n * 60;
+export const days = (n: number) => n * 60 * 24;
+export const weeks = (n: number) => n * 60 * 24 * 7;
